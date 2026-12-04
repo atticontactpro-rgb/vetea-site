@@ -27,12 +27,12 @@ async function createSession(params) {
 const SIZES = ["XS", "S", "M", "L", "XL"];
 const PIECES = { sweat: "Sweat à capuche", jogging: "Jogging", tshirt: "T-shirt" };
 const OFFERS = {
-  sweat:    { name: "Sweat à capuche Ink Spirit",        price: 85,  pieces: ["sweat"] },
-  jogging:  { name: "Jogging Ink Spirit",                price: 79,  pieces: ["jogging"] },
-  tshirt:   { name: "T-shirt Ink Spirit",                price: 45,  pieces: ["tshirt"] },
-  ensemble: { name: "Sweat + jogging Ink Spirit", price: 159, pieces: ["sweat", "jogging"], bundle: true },
-  packJT:   { name: "T-shirt + jogging Ink Spirit",      price: 105, pieces: ["jogging", "tshirt"], bundle: true },
-  look:     { name: "Look complet Ink Spirit",           price: 179, pieces: ["sweat", "jogging", "tshirt"], bundle: true }
+  sweat:    { name: "Sweat à capuche Ink Spirit",        price: 69,  pieces: ["sweat"] },
+  jogging:  { name: "Jogging Ink Spirit",                price: 65,  pieces: ["jogging"] },
+  tshirt:   { name: "T-shirt Ink Spirit",                price: 39,  pieces: ["tshirt"] },
+  ensemble: { name: "Sweat + jogging Ink Spirit", price: 129, pieces: ["sweat", "jogging"], bundle: true },
+  packJT:   { name: "T-shirt + jogging Ink Spirit",      price: 89, pieces: ["jogging", "tshirt"], bundle: true },
+  look:     { name: "Look complet Ink Spirit",           price: 139, pieces: ["sweat", "jogging", "tshirt"], bundle: true }
 };
 const COLISSIMO = 990;  // Colissimo à domicile, en centimes (Mondial Relay toujours offert)
 const FREE_FROM = 100;  // Colissimo offert à partir de ce montant (€)

@@ -108,11 +108,12 @@ section{padding:96px 0}
 .gal-btn{width:32px;height:32px;border:0;border-radius:50%;background:transparent;font:600 20px/1 var(--body);cursor:pointer;color:var(--ink)}
 .gal-btn:hover{background:var(--ink);color:#fff}
 .gal-n{font:600 13px/1 var(--body);min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
-.save{z-index:2;position:absolute;top:14px;left:14px;background:var(--lagoon);color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
+.save{z-index:2;position:absolute;top:14px;left:14px;background:#b3261e;color:#fff;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px}
 .card-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:14px;flex:1}
 .card-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .price{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:21px;white-space:nowrap}
 .price s{font-family:var(--body);font-weight:400;font-size:15px;color:var(--muted);margin-right:6px}
+.price{color:#b3261e}
 .card-desc{color:var(--muted);font-size:15px}
 fieldset{border:0;margin:0;padding:0}
 legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
@@ -523,19 +524,19 @@ const CONFIG = {
 
 const SIZES = ["XS","S","M","L","XL"];
 const PIECES = {
-  sweat:   { name: "Sweat à capuche", short: "Sweat",   price: 85 },
-  jogging: { name: "Jogging",         short: "Jogging", price: 79 },
-  tshirt:  { name: "T-shirt",         short: "T-shirt", price: 45 }
+  sweat:   { name: "Sweat à capuche", short: "Sweat",   price: 69 },
+  jogging: { name: "Jogging",         short: "Jogging", price: 65 },
+  tshirt:  { name: "T-shirt",         short: "T-shirt", price: 39 }
 };
 const SINGLES = [
-  { id: "sweat",   pieces: ["sweat"],   price: 85, desc: "French terry 410 g/m². Bande de motifs sur le devant, signature brodée, masque Vétéa dans le dos." },
-  { id: "jogging", pieces: ["jogging"], price: 79, desc: "French terry 410 g/m². Bandes de motifs sur les côtés, poche cargo, signature brodée." },
-  { id: "tshirt",  pieces: ["tshirt"],  price: 45, desc: "Coton 220 g/m². Masque sur la poitrine, grand logo Vétéa dans le dos." }
+  { id: "sweat",   pieces: ["sweat"],   price: 69, was: 85, desc: "French terry 410 g/m². Bande de motifs sur le devant, signature brodée, masque Vétéa dans le dos." },
+  { id: "jogging", pieces: ["jogging"], price: 65, was: 79, desc: "French terry 410 g/m². Bandes de motifs sur les côtés, poche cargo, signature brodée." },
+  { id: "tshirt",  pieces: ["tshirt"],  price: 39, was: 45, desc: "Coton 220 g/m². Masque sur la poitrine, grand logo Vétéa dans le dos." }
 ];
 const BUNDLES = [
-  { id: "packJT",   name: "T-shirt + jogging",   pieces: ["jogging","tshirt"], price: 105, desc: "La tenue légère, pour tous les jours." },
-  { id: "ensemble", name: "Sweat + jogging", pieces: ["sweat","jogging"], price: 159, desc: "Le sweat et le jogging assortis.", upsell: "look" },
-  { id: "look",     name: "Le look complet",     pieces: ["sweat","jogging","tshirt"], price: 179, desc: "Les trois pièces du drop." }
+  { id: "packJT",   name: "T-shirt + jogging",   pieces: ["jogging","tshirt"], price: 89, was: 105, desc: "La tenue légère, pour tous les jours." },
+  { id: "ensemble", name: "Sweat + jogging", pieces: ["sweat","jogging"], price: 129, was: 159, desc: "Le sweat et le jogging assortis.", upsell: "look" },
+  { id: "look",     name: "Le look complet",     pieces: ["sweat","jogging","tshirt"], price: 139, was: 179, desc: "Les trois pièces du drop." }
 ];
 
 const garment = p => `<img src="img/${p}.png" alt="${PIECES[p].name} Vétéa, blanc" loading="lazy">`;
@@ -575,7 +576,7 @@ let gender = "homme";
 try { const g = localStorage.getItem("vetea-gender"); if (g === "homme" || g === "femme") gender = g; } catch (e) {}
 
 function visualHTML(o, isBundle, sum){
-  const badge = isBundle ? `<span class="save">${o.id === "look" ? "Le plus avantageux · " : ""}${euro(sum - o.price)} d'économie</span>` : "";
+  const badge = `<span class="save">${o.id === "look" ? "Le plus avantageux · " : "Offre de Noël · "}−${euro(o.was - o.price)}</span>`;
   const set = PHOTOS[o.id] && PHOTOS[o.id][gender];
   if (set && set.length){
     const name = isBundle ? o.name : PIECES[o.id].name;
@@ -614,7 +615,7 @@ function card(o, isBundle){
   return `<article class="card" id="card-${o.id}" data-offer="${o.id}">
     <div class="visual${PHOTOS[o.id] ? " has-photos" : ""}">${visualHTML(o, isBundle, sum)}</div>
     <div class="card-body">
-      <div class="card-top"><h3>${title}</h3><span class="price">${isBundle ? `<s>${euro(sum)}</s>` : ""}${euro(o.price)}</span></div>
+      <div class="card-top"><h3>${title}</h3><span class="price"><s>${euro(o.was)}</s>${euro(o.price)}</span></div>
       <p class="card-desc">${o.desc}</p>
       ${o.upsell ? (() => { const u = BUNDLES.find(x => x.id === o.upsell); return `<a class="upsell" href="#card-${u.id}">Pour ${euro(u.price - o.price)} de plus, le t-shirt est inclus : voir ${u.name.toLowerCase()}</a>`; })() : ""}
       ${pickers}
@@ -630,10 +631,10 @@ function render(){
   document.getElementById("bundles").innerHTML = BUNDLES.map(o => card(o, true)).join("");
   const all = Object.keys(CONFIG.stock).reduce((t, p) => t + total(p), 0);
   document.getElementById("count").innerHTML = `Édition limitée : <b>fais partie de la team</b>.`;
-  document.getElementById("packs-note").textContent = `Jusqu'à 30 € d'économie. Une seule lettre et un seul coffret, avec toutes les pièces dedans.`;
+  document.getElementById("packs-note").textContent = `Offre spéciale Noël : jusqu'à −40 €. Une seule lettre et un seul coffret, avec toutes les pièces dedans.`;
   document.getElementById("faq-ship").textContent = `Ta commande part sous 72 h, en France. En point relais Mondial Relay, la livraison est toujours offerte (3 à 5 jours). À domicile avec Colissimo, elle coûte ${euro2(CONFIG.colissimo)}, offerte dès ${CONFIG.freeFrom} € d'achat (2 à 3 jours).` + (CONFIG.showChristmas ? ` Pour Noël, commande avant le ${CONFIG.christmasDeadline}.` : "");
   const strip = document.getElementById("strip");
-  if (CONFIG.showChristmas) strip.innerHTML = `<strong>Pour Noël</strong>, commande avant le ${CONFIG.christmasDeadline}. Livré en coffret, avec une lettre au prénom de ton choix.`;
+  if (CONFIG.showChristmas) strip.innerHTML = `<strong>Offre spéciale Noël</strong> : jusqu'à −40 € sur le drop. Commande avant le ${CONFIG.christmasDeadline}, livré en coffret avec une lettre au prénom de ton choix.`;
   else strip.innerHTML = `Livré en coffret, avec une lettre à ton prénom. Livraison offerte en point relais.`;
   document.getElementById("f-insta").href = CONFIG.instagram;
   document.getElementById("f-mail").href = "mailto:" + CONFIG.email;
