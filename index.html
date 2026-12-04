@@ -576,7 +576,8 @@ let gender = "homme";
 try { const g = localStorage.getItem("vetea-gender"); if (g === "homme" || g === "femme") gender = g; } catch (e) {}
 
 function visualHTML(o, isBundle, sum){
-  const badge = `<span class="save">${o.id === "look" ? "Le plus avantageux · " : "Offre de Noël · "}−${euro(o.was - o.price)}</span>`;
+  const ref = isBundle ? sum : o.was;
+  const badge = `<span class="save">${o.id === "look" ? "Le plus avantageux · " : isBundle ? "" : "Offre de Noël · "}−${euro(ref - o.price)}${isBundle ? " vs à l'unité" : ""}</span>`;
   const set = PHOTOS[o.id] && PHOTOS[o.id][gender];
   if (set && set.length){
     const name = isBundle ? o.name : PIECES[o.id].name;
@@ -615,7 +616,7 @@ function card(o, isBundle){
   return `<article class="card" id="card-${o.id}" data-offer="${o.id}">
     <div class="visual${PHOTOS[o.id] ? " has-photos" : ""}">${visualHTML(o, isBundle, sum)}</div>
     <div class="card-body">
-      <div class="card-top"><h3>${title}</h3><span class="price"><s>${euro(o.was)}</s>${euro(o.price)}</span></div>
+      <div class="card-top"><h3>${title}</h3><span class="price"><s>${euro(isBundle ? sum : o.was)}</s>${euro(o.price)}</span></div>
       <p class="card-desc">${o.desc}</p>
       ${o.upsell ? (() => { const u = BUNDLES.find(x => x.id === o.upsell); return `<a class="upsell" href="#card-${u.id}">Pour ${euro(u.price - o.price)} de plus, le t-shirt est inclus : voir ${u.name.toLowerCase()}</a>`; })() : ""}
       ${pickers}
